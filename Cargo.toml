@@ -2,6 +2,8 @@
 name = "sigmaos_toolchain"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS toolchain component"
 description = "Linker scripts, target JSON specifications, and cross-compilation harness for sovereign builds"
 
 [lib]
