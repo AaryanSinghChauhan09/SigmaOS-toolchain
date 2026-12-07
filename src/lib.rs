@@ -28,7 +28,9 @@ impl fmt::Display for ToolchainError {
             ToolchainError::UnknownTarget(t) => write!(f, "unknown target: {t}"),
             ToolchainError::InvalidOptLevel(o) => write!(f, "invalid opt-level: {o}"),
             ToolchainError::EmptySysroot => write!(f, "sysroot path is empty"),
-            ToolchainError::ConflictingFlags(fs) => write!(f, "conflicting flags: {}", fs.join(", ")),
+            ToolchainError::ConflictingFlags(fs) => {
+                write!(f, "conflicting flags: {}", fs.join(", "))
+            }
         }
     }
 }
@@ -88,13 +90,29 @@ impl Target {
 pub mod targets {
     use super::{Arch, Env, Target};
     /// Default kernel target.
-    pub const KERNEL_X86_64: Target = Target { arch: Arch::X86_64, env: Env::None, cpu: None };
+    pub const KERNEL_X86_64: Target = Target {
+        arch: Arch::X86_64,
+        env: Env::None,
+        cpu: None,
+    };
     /// Userland tools target.
-    pub const USERLAND_X86_64: Target = Target { arch: Arch::X86_64, env: Env::SigmaGnu, cpu: None };
+    pub const USERLAND_X86_64: Target = Target {
+        arch: Arch::X86_64,
+        env: Env::SigmaGnu,
+        cpu: None,
+    };
     /// Static userland (musl-style, no dynamic loader needed).
-    pub const USERLAND_STATIC: Target = Target { arch: Arch::X86_64, env: Env::SigmaMusl, cpu: None };
+    pub const USERLAND_STATIC: Target = Target {
+        arch: Arch::X86_64,
+        env: Env::SigmaMusl,
+        cpu: None,
+    };
     /// AArch64 kernel.
-    pub const KERNEL_AARCH64: Target = Target { arch: Arch::AArch64, env: Env::None, cpu: None };
+    pub const KERNEL_AARCH64: Target = Target {
+        arch: Arch::AArch64,
+        env: Env::None,
+        cpu: None,
+    };
 }
 
 /// Compiler/linker flag profile for a target.
@@ -130,11 +148,7 @@ pub fn flag_profile(target: &Target, opt_level: u8) -> Result<FlagProfile, Toolc
 
     let (linker_args, needs_script, script) = if target.is_bare_metal() {
         (
-            vec![
-                "-nostdlib".into(),
-                "-static".into(),
-                "-no-pie".into(),
-            ],
+            vec!["-nostdlib".into(), "-static".into(), "-no-pie".into()],
             true,
             Some(match target.arch {
                 Arch::X86_64 => "kernel_x86_64.ld",
@@ -149,7 +163,12 @@ pub fn flag_profile(target: &Target, opt_level: u8) -> Result<FlagProfile, Toolc
         }
         (args, false, None)
     };
-    Ok(FlagProfile { rustflags, linker_args, needs_linker_script: needs_script, linker_script: script })
+    Ok(FlagProfile {
+        rustflags,
+        linker_args,
+        needs_linker_script: needs_script,
+        linker_script: script,
+    })
 }
 
 /// Generate a `rustc --target` custom JSON spec skeleton for a bare-metal
@@ -231,7 +250,10 @@ mod tests {
     #[test]
     fn triples_are_correct() {
         assert_eq!(targets::KERNEL_X86_64.triple(), "x86_64-unknown-none");
-        assert_eq!(targets::USERLAND_X86_64.triple(), "x86_64-unknown-linux-gnu");
+        assert_eq!(
+            targets::USERLAND_X86_64.triple(),
+            "x86_64-unknown-linux-gnu"
+        );
         assert_eq!(targets::KERNEL_AARCH64.triple(), "aarch64-unknown-none");
     }
 
@@ -275,7 +297,10 @@ mod tests {
     #[test]
     fn sysroot_layout_paths() {
         let l = sysroot_layout("x86_64-unknown-none").unwrap();
-        assert_eq!(l.initramfs_pattern, "/boot/initramfs-x86_64-unknown-none.img");
+        assert_eq!(
+            l.initramfs_pattern,
+            "/boot/initramfs-x86_64-unknown-none.img"
+        );
         assert_eq!(l.userland_bin, "/usr/bin");
     }
 }
