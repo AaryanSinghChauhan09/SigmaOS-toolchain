@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-toolchain — cross-compilation toolchain configuration.
 //!
 //! Defines the build targets SigmaOS produces and the flags/linker
