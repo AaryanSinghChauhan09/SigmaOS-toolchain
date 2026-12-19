@@ -1,6 +1,6 @@
 ---
 name: sigmaos-toolchain-maintenance
-description: Maintain SigmaOS-toolchain (system): Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel
+description: "Maintain SigmaOS-toolchain (system): Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel"
 ---
 
 # SigmaOS-toolchain Maintenance & Parity Skill
