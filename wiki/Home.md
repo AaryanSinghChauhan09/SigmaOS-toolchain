@@ -4,7 +4,7 @@ Defines the build targets SigmaOS produces and the flags/linker settings each re
 
 ## Overview
 
-`SigmaOS-toolchain` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-toolchain` — Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
