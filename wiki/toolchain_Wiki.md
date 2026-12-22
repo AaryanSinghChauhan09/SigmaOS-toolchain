@@ -4,7 +4,7 @@ Defines the build targets SigmaOS produces and the flags/linker settings each re
 
 ## Component contract
 
-- **Provides:** target-spec-generator, linker-script-library, cross-compiler-config
+- **Provides:** `target-spec-generator`, `linker-script-library`, `cross-compiler-config`
 - **Maturity:** Implemented
 - **Language:** rust
 
