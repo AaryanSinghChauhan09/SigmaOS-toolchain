@@ -3,7 +3,7 @@ name = "sigmaos_toolchain"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Linker scripts, target JSON specifications, and cross-compilation harness for sovereign builds"
+description = "Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel"
 
 [lib]
 name = "sigmaos_toolchain"
