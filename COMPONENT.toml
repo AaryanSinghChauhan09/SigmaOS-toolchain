@@ -4,6 +4,7 @@ tier = 0
 stability = "beta"
 language = "rust"
 description = "Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/rust-lang/rust"]
 
 [contract]
