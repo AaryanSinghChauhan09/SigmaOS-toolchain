@@ -3,7 +3,7 @@
 - **Description:** Defines the build targets SigmaOS produces and the flags/linker settings each requires: - `x86_64-unknown-none` — bare-metal kernel (no libc, no OS) - `x86_64-unknown-linux-gnu` — hosted userland tools - `aarch64-unknown-none` — ARM64 bare-metal kernel
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~307 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `target-spec-generator`, `linker-script-library`, `cross-compiler-config`
 
 ## Next milestone
